@@ -1,6 +1,5 @@
 ﻿//Tootia
 //Practice1
-/*
 Console.Clear();
 try
 {
@@ -35,39 +34,37 @@ finally
 {
     Console.WriteLine("DONE!");
 }
-*/
-
 //Practice2
 //Practice2
 try
 {
-Console.Write("Enter hours: ");
-var hours=Convert.ToDouble(Console.ReadLine());
-var salary=hours*3.5;
-if (salary<100)
-{
-    Console.WriteLine("No Tax");
-    Console.WriteLine($"The salary is {salary}");
+    Console.Write("Enter hours: ");
+    var hours = Convert.ToDouble(Console.ReadLine());
+    var salary = hours * 3.5;
+    if (salary < 100)
+    {
+        Console.WriteLine("No Tax");
+        Console.WriteLine($"The salary is {salary}");
+    }
+    if (100 <= salary && salary < 200)
+    {
+        var tax = ((salary - 100) * 5) / 100;
+        var finalSalary = salary - tax;
+        Console.WriteLine($"The finalsalary is {finalSalary}");
+    }
+    if (salary >= 200)
+    {
+        var tax1 = ((200 - 100) * 5) / 100;
+        var tax2 = ((salary - 200) * 9) / 100;
+        var finalSalary1 = salary - (tax1 + tax2);
+        Console.WriteLine($"The finalsalary is {finalSalary1}");
+    }
 }
-if (100<=salary && salary<200)
-{
-    var tax=((salary-100)*5)/100;
-    var finalSalary=salary-tax;
-    Console.WriteLine($"The finalsalary is {finalSalary}");
-}
-if (salary>=200)
-{
-    var tax1=((200-100)*5)/100;
-    var tax2=((salary-200)*9)/100;
-    var finalSalary1=salary-(tax1+tax2);
-    Console.WriteLine($"The finalsalary is {finalSalary1}");
-}
-}
-catch(FormatException)
+catch (FormatException)
 {
     Console.WriteLine("Number!");
 }
-catch(OverflowException)
+catch (OverflowException)
 {
     Console.WriteLine("That's too much!");
 }
