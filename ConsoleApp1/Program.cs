@@ -39,6 +39,8 @@ finally
 
 //Practice2
 //Practice2
+try
+{
 Console.Write("Enter hours: ");
 var hours=Convert.ToDouble(Console.ReadLine());
 var salary=hours*3.5;
@@ -59,4 +61,17 @@ if (salary>=200)
     var tax2=((salary-200)*9)/100;
     var finalSalary1=salary-(tax1+tax2);
     Console.WriteLine($"The finalsalary is {finalSalary1}");
+}
+}
+catch(FormatException)
+{
+    Console.WriteLine("Number!");
+}
+catch(OverflowException)
+{
+    Console.WriteLine("That's too much!");
+}
+finally
+{
+    Console.WriteLine("DONE!");
 }
